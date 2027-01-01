@@ -1,5 +1,5 @@
 /* الصفحة: من النت الأول عشان أي تحديث يوصل فوراً، ولو مفيش نت من النسخة المحفوظة */
-var C = 'dawra-2', SHELL = ['./', 'config.js', 'manifest.webmanifest', 'fonts/fonts.css', 'icon-192.png'];
+var C = 'dawra-9', SHELL = ['./', 'config.js', 'manifest.webmanifest', 'fonts/fonts.css', 'icon-192.png'];
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(C).then(function (c) { return c.addAll(SHELL); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^dawra-/.test(x) && x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); }));
